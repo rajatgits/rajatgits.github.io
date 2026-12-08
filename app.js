@@ -172,3 +172,58 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 
   document.querySelectorAll(selectors).forEach((el) => observer.observe(el));
 })();
+
+// =========================================
+// SCROLL PROGRESS BAR
+// =========================================
+(function () {
+  const bar = document.getElementById("scrollProgress");
+  if (!bar) return;
+
+  let ticking = false;
+
+  function update() {
+    const top = window.scrollY || document.documentElement.scrollTop;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (top / max) * 100 : 0;
+    bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+
+  window.addEventListener("resize", update, { passive: true });
+  update();
+})();
+
+// =========================================
+// NAV UNDERLINE SCROLL-SPY
+// =========================================
+(function () {
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+  if (!navLinks.length) return;
+
+  const sections = Array.from(document.querySelectorAll("section[id]")).filter(
+    (section) =>
+      navLinks.some((link) => link.getAttribute("href") === `#${section.id}`)
+  );
+
+  const activeObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${entry.target.id}`
+          );
+        });
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px" }
+  );
+
+  sections.forEach((section) => activeObserver.observe(section));
+})();

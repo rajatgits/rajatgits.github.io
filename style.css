@@ -46,6 +46,24 @@ html {
   border: 2px solid #06090f;
 }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  z-index: 100;
+
+  background: linear-gradient(90deg, #2f8dff, #bfe0ff, #2f8dff);
+
+  box-shadow: 0 0 14px rgba(47, 141, 255, 0.55);
+  border-radius: 0 2px 2px 0;
+  transition: width 0.08s linear;
+  will-change: width;
+  background-size: 200% 100%;
+  animation: sheen 6s linear infinite;
+}
+
 /* =========================================
    CUSTOM CURSOR
    ========================================= */
@@ -329,10 +347,29 @@ nav {
 
 .nav-links a {
   transition: color 0.2s;
+  position: relative;
 }
 
-.nav-links a:hover {
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 1px;
+  background: var(--teal);
+  transition: width 0.25s ease;
+  box-shadow: 0 0 8px rgba(47, 141, 255, 0.65);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--ink);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
 }
 
 @media (max-width: 640px) {
